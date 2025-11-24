@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 700px;
+            margin: auto;
+            background: rgb(52, 29, 95);
+        }
+
+        .post {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        .my_title {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .like-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #e6e6e6;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+
+        .like-btn:hover {
+            background: #d4d4d4;
+        }
+
+        .like-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="post">
+        <h1>My Blog</h1>
+        <div class="my_title">
+            <b>Author:</b> Ben Executive <br>
+            <b>Date:</b> 24/11/2025
+        </div>
+
+        <p>
+            Welcome, buddy! This is Ben Executive blogpost where I practice how to make blogposts addEventListener
+            store it in a local storage. 
+        </p>
+
+        <p>
+            Well, life is not a bed of roses they say, some say it is for them. I personally believe both assertions.
+            Like could be a bed of roses but always remember that, "Roses have torns."
+            If you want to  verify, try learning JavaScript. As sweet as it is, your body will do krak!
+            If you give up, no roses for you bruv! 
+        </p>
+
+        <button class="like-btn" id="likeButton">
+        
+            <svg viewBox="0 0 24 24">
+                <path d="M2 21h4V9H2v12zM23 10c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.85-1.22l3.02-7.05c.08-.2.13-.42.13-.65v-2z"/>
+            </svg>
+            <span id="likeCount">0</span> Likes
+        </button>
+
+    </div>
+
+    <script>
+        const likeButton = document.getElementById("likeButton");
+        const likeCount = document.getElementById("likeCount");
+
+        
+        let likes = localStorage.getItem("blogLikes") || 0;
+        likeCount.textContent = likes;
+
+    
+        likeButton.addEventListener("click", () => {
+            likes++;
+            likeCount.textContent = likes;
+            localStorage.setItem("blogLikes", likes);
+        });
+    </script>
+
+</body>
+</html>
